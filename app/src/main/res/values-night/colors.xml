@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema Yang (escuro) -->
+    <color name="yy_background">#000000</color>
+    <color name="yy_surface">#111111</color>
+    <color name="yy_surface_high">#1E1E1E</color>
+    <color name="yy_on_surface">#F5F5F5</color>
+    <color name="yy_on_surface_variant">#A8A8A8</color>
+    <color name="yy_primary">#FFFFFF</color>
+    <color name="yy_on_primary">#000000</color>
+    <color name="yy_outline">#333333</color>
+</resources>

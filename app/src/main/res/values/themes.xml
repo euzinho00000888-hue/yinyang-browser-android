@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.YinYang" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/yy_primary</item>
+        <item name="colorOnPrimary">@color/yy_on_primary</item>
+        <item name="colorPrimaryContainer">@color/yy_surface_high</item>
+        <item name="colorOnPrimaryContainer">@color/yy_on_surface</item>
+        <item name="colorSecondary">@color/yy_primary</item>
+        <item name="colorOnSecondary">@color/yy_on_primary</item>
+        <item name="colorSurface">@color/yy_background</item>
+        <item name="colorOnSurface">@color/yy_on_surface</item>
+        <item name="colorSurfaceVariant">@color/yy_surface</item>
+        <item name="colorOnSurfaceVariant">@color/yy_on_surface_variant</item>
+        <item name="colorOutline">@color/yy_outline</item>
+        <item name="android:colorBackground">@color/yy_background</item>
+        <item name="android:statusBarColor">@color/yy_background</item>
+        <item name="android:navigationBarColor">@color/yy_background</item>
+        <item name="android:windowLightStatusBar">@bool/yy_light_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/yy_light_bars</item>
+        <item name="bottomSheetDialogTheme">@style/YY.BottomSheet</item>
+    </style>
+
+    <style name="YY.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="android:navigationBarColor">@color/yy_background</item>
+    </style>
+
+    <style name="YY.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="theme_entries">
+        <item>Seguir o sistema</item>
+        <item>Yin (branco)</item>
+        <item>Yang (preto)</item>
+        <item>Equilíbrio (muda com a hora)</item>
+    </string-array>
+    <string-array name="theme_values">
+        <item>system</item>
+        <item>yin</item>
+        <item>yang</item>
+        <item>balance</item>
+    </string-array>
+    <string-array name="break_entries">
+        <item>Desligado</item>
+        <item>A cada 20 minutos</item>
+        <item>A cada 45 minutos</item>
+        <item>A cada 60 minutos</item>
+    </string-array>
+    <string-array name="break_values">
+        <item>0</item>
+        <item>20</item>
+        <item>45</item>
+        <item>60</item>
+    </string-array>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="panic"
+        android:enabled="true"
+        android:icon="@drawable/ic_panic_shortcut"
+        android:shortcutShortLabel="@string/shortcut_panic_short"
+        android:shortcutLongLabel="@string/shortcut_panic_long">
+        <intent
+            android:action="com.yinyang.browser.PANIC"
+            android:targetClass="com.yinyang.browser.ui.MainActivity"
+            android:targetPackage="com.yinyang.browser" />
+    </shortcut>
+</shortcuts>

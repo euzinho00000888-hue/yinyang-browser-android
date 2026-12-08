@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/cat_appearance">
+        <ListPreference
+            app:defaultValue="system"
+            app:entries="@array/theme_entries"
+            app:entryValues="@array/theme_values"
+            app:key="pref_theme"
+            app:title="@string/pref_theme"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_home_quote"
+            app:title="@string/pref_quote" />
+        <ListPreference
+            app:defaultValue="0"
+            app:entries="@array/break_entries"
+            app:entryValues="@array/break_values"
+            app:key="pref_break_reminder"
+            app:title="@string/pref_break"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_search">
+        <ListPreference
+            app:defaultValue="ddg"
+            app:key="pref_search_engine"
+            app:title="@string/pref_engine"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            app:dialogMessage="@string/pref_custom_search_msg"
+            app:key="pref_custom_search_url"
+            app:title="@string/pref_custom_search"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_suggestions"
+            app:summary="@string/pref_suggestions_sum"
+            app:title="@string/pref_suggestions" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_privacy">
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_adblock"
+            app:summary="@string/pref_adblock_sum"
+            app:title="@string/pref_adblock" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:dependency="pref_adblock"
+            app:key="pref_cosmetic"
+            app:title="@string/pref_cosmetic" />
+        <EditTextPreference
+            app:dialogMessage="@string/pref_user_blocklist_msg"
+            app:key="pref_user_blocklist"
+            app:title="@string/pref_user_blocklist" />
+        <Preference
+            app:key="pref_clear_allowlist"
+            app:title="@string/pref_clear_allowlist" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_block_popups"
+            app:title="@string/pref_popups" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_https_only"
+            app:summary="@string/pref_https_sum"
+            app:title="@string/pref_https" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_block_3p_cookies"
+            app:title="@string/pref_3p" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_strip_params"
+            app:summary="@string/pref_strip_sum"
+            app:title="@string/pref_strip" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_send_dnt"
+            app:summary="@string/pref_dnt_sum"
+            app:title="@string/pref_dnt" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_screen_share"
+            app:summary="@string/pref_screen_share_sum"
+            app:title="@string/pref_screen_share" />
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="pref_paranoid"
+            app:summary="@string/pref_paranoid_sum"
+            app:title="@string/pref_paranoid" />
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="pref_panic_shake"
+            app:summary="@string/pref_panic_shake_sum"
+            app:title="@string/pref_panic_shake" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_panic_exit"
+            app:title="@string/pref_panic_exit" />
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="pref_app_lock"
+            app:summary="@string/pref_lock_sum"
+            app:title="@string/pref_lock" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_content">
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_js"
+            app:title="@string/pref_js" />
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="pref_desktop"
+            app:title="@string/pref_desktop" />
+        <SeekBarPreference
+            android:max="200"
+            app:defaultValue="100"
+            app:key="pref_text_zoom"
+            app:min="50"
+            app:showSeekBarValue="true"
+            app:title="@string/pref_zoom" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_restore_tabs"
+            app:title="@string/pref_restore" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_extensions">
+        <Preference
+            app:key="pref_open_extensions"
+            app:summary="@string/pref_extensions_sum"
+            app:title="@string/pref_extensions" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_data">
+        <Preference
+            app:key="pref_clear_history"
+            app:title="@string/pref_clear_history" />
+        <Preference
+            app:key="pref_clear_site_data"
+            app:title="@string/pref_clear_site_data" />
+        <Preference
+            app:key="pref_backup_export"
+            app:summary="@string/pref_backup_export_sum"
+            app:title="@string/pref_backup_export" />
+        <Preference
+            app:key="pref_backup_import"
+            app:title="@string/pref_backup_import" />
+        <Preference
+            app:key="pref_bookmarks_export"
+            app:summary="@string/pref_bookmarks_export_sum"
+            app:title="@string/pref_bookmarks_export" />
+        <Preference
+            app:key="pref_bookmarks_import"
+            app:title="@string/pref_bookmarks_import" />
+        <Preference
+            app:key="pref_reset_stats"
+            app:title="@string/pref_reset_stats" />
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="pref_clear_on_exit"
+            app:title="@string/pref_clear_exit" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_about">
+        <Preference
+            app:key="pref_about"
+            app:summary="@string/about_summary"
+            app:title="@string/app_name" />
+    </PreferenceCategory>
+</PreferenceScreen>

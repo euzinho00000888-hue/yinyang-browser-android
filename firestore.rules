@@ -1,0 +1,99 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- funções ----------
+    function logado() {
+      return request.auth != null;
+    }
+    // admins são criados À MÃO no console (coleção "admins", ID do documento = UID do usuário)
+    function souAdmin() {
+      return logado() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function nomeValido(n) {
+      return n is string && n.matches('^[a-z0-9_]{3,20}$');
+    }
+    // o nome do autor TEM que ser o usuário logado (impede fingir ser outra pessoa)
+    function souEu(n) {
+      return logado() && nomeValido(n) &&
+        request.auth.token.email == n + '@yinyangforuns.web.app';
+    }
+    function imagemOk(d) {
+      return !('imagemId' in d) ||
+        (d.imagemId is string && d.imagemId.size() > 0 && d.imagemId.size() <= 40);
+    }
+
+    // ---------- posts ----------
+    match /posts/{postId} {
+      allow read: if true;
+
+      allow create: if logado()
+        && request.resource.data.keys().hasOnly(['titulo','texto','autorNome','autorUid','criado','imagemId'])
+        && request.resource.data.keys().hasAll(['titulo','texto','autorNome','autorUid','criado'])
+        && souEu(request.resource.data.autorNome)
+        && request.resource.data.autorUid == request.auth.uid
+        && request.resource.data.titulo is string
+        && request.resource.data.titulo.size() >= 1 && request.resource.data.titulo.size() <= 120
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() <= 5000
+        && request.resource.data.criado == request.time
+        && imagemOk(request.resource.data);
+
+      // posts não são editados; só apagados pelo autor ou por um admin
+      allow update: if false;
+      allow delete: if logado() && (resource.data.autorUid == request.auth.uid || souAdmin());
+
+      // ---------- comentários ----------
+      match /comentarios/{comentarioId} {
+        allow read: if true;
+
+        allow create: if logado()
+          && exists(/databases/$(database)/documents/posts/$(postId))
+          && request.resource.data.keys().hasOnly(['texto','autorNome','autorUid','criado','imagemId'])
+          && request.resource.data.keys().hasAll(['texto','autorNome','autorUid','criado'])
+          && souEu(request.resource.data.autorNome)
+          && request.resource.data.autorUid == request.auth.uid
+          && request.resource.data.texto is string
+          && request.resource.data.texto.size() <= 2000
+          && (request.resource.data.texto.size() > 0 || 'imagemId' in request.resource.data)
+          && request.resource.data.criado == request.time
+          && imagemOk(request.resource.data);
+
+        allow update: if false;
+        // apaga: o próprio autor, o dono do post, ou admin
+        allow delete: if logado() && (
+          resource.data.autorUid == request.auth.uid ||
+          get(/databases/$(database)/documents/posts/$(postId)).data.autorUid == request.auth.uid ||
+          souAdmin());
+      }
+    }
+
+    // ---------- imagens (JPEG em data URL, guardadas no próprio Firestore) ----------
+    match /imagens/{imagemId} {
+      allow read: if true;
+
+      allow create: if logado()
+        && request.resource.data.keys().hasOnly(['dados','autorUid','criado'])
+        && request.resource.data.autorUid == request.auth.uid
+        && request.resource.data.dados is string
+        && request.resource.data.dados.matches('^data:image/jpeg;base64,.*')
+        && request.resource.data.dados.size() < 700000
+        && request.resource.data.criado == request.time;
+
+      allow update: if false;
+      allow delete: if logado() && (resource.data.autorUid == request.auth.uid || souAdmin());
+    }
+
+    // ---------- admins (só leitura do próprio documento; criar só pelo console) ----------
+    match /admins/{uid} {
+      allow read: if logado() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // todo o resto é proibido
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
